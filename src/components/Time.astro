@@ -1,0 +1,51 @@
+---
+import Foto from './Foto.astro';
+import { time } from '../data/site';
+---
+
+<section id="time">
+  <div class="painel">
+    <div class="wrap conteudo">
+      <div class="rv split">
+        <div class="stack">
+          <span class="eyebrow">Quem cuida de você</span>
+          <h2 class="disp">Nosso <span class="ser">time</span></h2>
+        </div>
+        <p>Treino e nutrição trabalhando juntos no seu plano.</p>
+      </div>
+      <div class="grade">
+        {
+          time.map((m) => (
+            <article class="scard rv stack">
+              <div class="ph quadro">
+                <Foto src={m.foto} alt={m.nome} placeholder={m.placeholder} />
+                <span class="selo">{m.selo}</span>
+              </div>
+              <div class="info">
+                <div>
+                  <h3 class="disp">{m.nome}</h3>
+                  <span>{m.cargo}</span>
+                </div>
+                <p>{m.texto}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* fundo claro só aparece atrás dos cantos arredondados do painel */
+  section{background-color:var(--branco)}
+  .painel{background-color:var(--preto);border-radius:40px 40px 0 0;padding-top:120px}
+  .conteudo{display:flex;flex-direction:column;gap:56px}
+  .grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
+  .quadro{position:relative;height:520px;border-radius:28px;overflow:hidden;border:1px solid #222}
+  .selo{position:absolute;top:20px;left:20px;border:1px solid #3A3A3A;background-color:rgba(10,10,10,.6);font-size:12px;padding:7px 12px;border-radius:999px;letter-spacing:.08em;text-transform:uppercase}
+  .info{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;color:var(--texto);font-size:15px}
+  .info div{display:flex;flex-direction:column;gap:6px}
+  .info h3{font-size:40px;color:var(--branco)}
+  .info p{max-width:260px;font-size:14px;line-height:1.6}
+</style>

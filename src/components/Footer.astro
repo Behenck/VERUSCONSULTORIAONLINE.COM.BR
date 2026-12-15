@@ -1,0 +1,50 @@
+---
+import logo from '../assets/logo.png';
+import { contato, instagramUrl, menu, whatsappUrl } from '../data/site';
+
+const palavras = ['Disciplina', 'Ciência', 'Constância', 'Verus'];
+---
+
+<footer>
+  <div class="wrap topo">
+    <div class="marca">
+      <img src={logo.src} width={logo.width} height={logo.height} alt="Verus" />
+      <p>Consultoria online de treino e nutrição.</p>
+    </div>
+    <div class="colunas">
+      <nav aria-label="Rodapé">
+        <span>Navegação</span>
+        {menu.slice(0, 4).map((m) => <a class="navl" href={m.href}>{m.label}</a>)}
+      </nav>
+      <div>
+        <span>Contato</span>
+        <a class="navl" href={instagramUrl}>Instagram {contato.instagramLabel}</a>
+        <a class="navl" href={whatsappUrl}>WhatsApp {contato.whatsappLabel}</a>
+      </div>
+    </div>
+  </div>
+  <div class="letreiro" aria-hidden="true">
+    <div class="marq">
+      {[0, 1].map(() => <div class="disp outline grupo">{palavras.map((p) => <><span>{p}</span><span>✱</span></>)}</div>)}
+    </div>
+  </div>
+  <div class="wrap legal">
+    <span>© {new Date().getFullYear()} Verus Consultoria. Todos os direitos reservados.</span>
+    <span>Treino &amp; Nutrição · 100% online</span>
+  </div>
+</footer>
+
+<style>
+  footer{border-top:1px solid #1F1F1F}
+  .topo{padding-block:56px 32px;display:flex;justify-content:space-between;align-items:flex-start;gap:40px;flex-wrap:wrap}
+  .marca{display:flex;flex-direction:column;gap:16px;max-width:320px}
+  .marca img{height:72px;width:auto;align-self:flex-start}
+  .marca p{font-size:14px;line-height:1.6;color:var(--apagado)}
+  .colunas{display:flex;gap:64px;flex-wrap:wrap}
+  .colunas>*{display:flex;flex-direction:column;gap:12px}
+  .colunas span{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--apagado)}
+  .letreiro{overflow:hidden;padding:24px 0 8px}
+  .marq{animation-duration:50s;animation-direction:reverse}
+  .grupo{display:flex;gap:48px;padding-right:48px;font-size:clamp(80px,11vw,168px);white-space:nowrap}
+  .legal{padding-block:24px 40px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--apagado)}
+</style>

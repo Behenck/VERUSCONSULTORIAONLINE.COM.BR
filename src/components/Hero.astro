@@ -1,0 +1,72 @@
+---
+import Foto from './Foto.astro';
+import { fotoHero } from '../data/site';
+
+const infos = [
+  ['Formato', '100% online'],
+  ['Acompanhamento', 'Check-in semanal'],
+  ['Suporte', 'Direto no WhatsApp'],
+];
+---
+
+<section id="topo" class="wrap">
+  <div class="texto">
+    <div class="rise pill"><span class="dot"></span>Consultoria online · Treino &amp; Nutrição</div>
+    <h1 class="disp">
+      <span class="rise d1">Seu treino.</span>
+      <span class="rise d2 outline">Sua dieta.</span>
+      <span class="rise d3">Seu <em class="ser">resultado.</em></span>
+    </h1>
+    <p class="rise d4 lead">Consultoria individual com o Felipe Curvelo e equipe. Você recebe treino e dieta montados pra sua rotina, e a gente acompanha toda semana pelo WhatsApp.</p>
+    <div class="rise d5 acoes">
+      <a class="btn btn-p" href="#plano">Solicitar atendimento <span class="arr" aria-hidden="true">→</span></a>
+      <a class="btn btn-o" href="#metodo">Ver o método</a>
+    </div>
+    <dl class="rise d5">
+      {infos.map(([rotulo, valor]) => <div><dt>{rotulo}</dt><dd>{valor}</dd></div>)}
+    </dl>
+  </div>
+
+  <div class="visual">
+    <div class="ph quadro">
+      <Foto src={fotoHero} alt="Felipe Curvelo, head coach da Verus" placeholder="Foto do coach · P&B" class="zoomout" eager />
+      <div class="shade"></div>
+    </div>
+    <div class="fade selo">
+      <svg class="spin" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Vagas limitadas">
+        <defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" /></defs>
+        <text fill="#FAFAFA"><textPath href="#circ">VAGAS LIMITADAS • VERUS • MÉTODO • </textPath></text>
+      </svg>
+      <svg class="estrela" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4" /></svg>
+    </div>
+    <div class="rise d5 coach">
+      <span class="cargo">Head Coach</span>
+      <span class="nome">Felipe Curvelo</span>
+      <span class="titulos">Campeão WRPF · treinador de campeões</span>
+    </div>
+  </div>
+</section>
+
+<style>
+  section{padding-block:clamp(48px,7vw,96px) 72px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:56px;align-items:center}
+  .texto{display:flex;flex-direction:column;gap:32px;position:relative;z-index:2}
+  h1{font-size:clamp(64px,9.4vw,148px)}
+  h1>span{display:block}
+  h1 .ser{font-size:1.08em;color:var(--azul-texto)}
+  .lead{max-width:480px}
+  .acoes{display:flex;gap:14px;flex-wrap:wrap}
+  dl{margin:0;display:flex;gap:28px;flex-wrap:wrap;padding-top:12px;border-top:1px solid #1F1F1F}
+  dl div{display:flex;flex-direction:column;gap:4px}
+  dt{font-size:13px;color:var(--apagado)}
+  dd{margin:0;font-size:15px;font-weight:600}
+  .visual{position:relative;height:clamp(480px,52vw,680px)}
+  .quadro{position:absolute;inset:0;border-radius:28px;overflow:hidden;border:1px solid #222}
+  .shade{height:45%}
+  .selo{position:absolute;left:-28px;top:36px;width:132px;height:132px;background-color:var(--preto);border-radius:999px;border:1px solid #2E2E2E;display:flex;align-items:center;justify-content:center}
+  .selo text{font-family:Inter,sans-serif;font-size:10.5px;letter-spacing:2.3px;font-weight:600}
+  .estrela{position:absolute;color:var(--azul-texto)}
+  .coach{box-sizing:border-box;position:absolute;left:24px;bottom:24px;max-width:calc(100% - 48px);background-color:rgba(10,10,10,.7);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid #2A2A2A;border-radius:18px;padding:16px 20px;display:flex;flex-direction:column;gap:4px}
+  .cargo{font-size:12px;letter-spacing:.14em;color:var(--apagado);text-transform:uppercase}
+  .nome{font-size:18px;font-weight:600}
+  .titulos{font-size:13px;color:var(--texto)}
+</style>

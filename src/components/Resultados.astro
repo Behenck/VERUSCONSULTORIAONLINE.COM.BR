@@ -1,0 +1,66 @@
+---
+import Foto from './Foto.astro';
+import { alunos } from '../data/site';
+---
+
+<section id="resultados">
+  <div class="rv wrap split">
+    <div class="stack">
+      <span class="eyebrow">Resultados</span>
+      <h2 class="disp">Quem já está<br />na <span class="ser">Verus</span></h2>
+    </div>
+    <p>Alguns dos alunos que já passaram pela consultoria.</p>
+  </div>
+
+  <div class="marq-wrap">
+    <div class="marq">
+      {
+        [...alunos, ...alunos].map((a, i) => (
+          <article class="scard" aria-hidden={i >= alunos.length ? 'true' : undefined}>
+            <div class="ph quadro">
+              <Foto src={a.foto} alt={`Antes e depois de ${a.nome}`} placeholder="Foto antes / depois" />
+              <div class="shade" />
+              <span class="prazo">{a.prazo}</span>
+              <div class="legenda">
+                <span class="disp">{a.destaque}</span>
+                <span>{a.texto}</span>
+              </div>
+            </div>
+            <div class="rodape">
+              <strong>{a.nome}</strong>
+              <span>Aluno Verus</span>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+
+  <figure class="rv">
+    <svg width="40" height="40" viewBox="0 0 24 24" fill="var(--azul)" aria-hidden="true"><path d="M9.5 6C6.5 7.2 4.5 9.8 4.5 13v5h6v-6H7.6c.2-2 1.4-3.6 3.2-4.4L9.5 6zm10 0c-3 1.2-5 3.8-5 7v5h6v-6h-2.9c.2-2 1.4-3.6 3.2-4.4L19.5 6z" /></svg>
+    <blockquote class="ser">A Verus está tirando meu melhor.</blockquote>
+    <figcaption>Greice Tomé, aluna Verus</figcaption>
+    <a class="btn btn-p" href="#plano">Quero começar também <span class="arr" aria-hidden="true">→</span></a>
+  </figure>
+</section>
+
+<style>
+  section{--azul-texto:var(--azul);padding:120px 0;background-color:var(--branco);color:var(--preto);border-radius:40px 40px 0 0}
+  .split{padding-bottom:56px}
+  .split>p{color:#4A4A4A}
+  .eyebrow{color:#555}
+  .marq-wrap{overflow:hidden;padding:12px 0 24px}
+  .marq{gap:20px;padding-left:20px;animation-duration:45s}
+  article{flex:none;width:320px;display:flex;flex-direction:column;gap:16px}
+  .quadro{position:relative;height:420px;border-radius:24px;overflow:hidden;background-color:#1A1A1A}
+  .shade{height:55%}
+  .prazo{position:absolute;top:16px;left:16px;background-color:var(--branco);font-size:12px;font-weight:600;padding:7px 12px;border-radius:999px;letter-spacing:.04em}
+  .legenda{position:absolute;inset:auto 20px 20px;display:flex;flex-direction:column;gap:6px;color:#C9C9C9;font-size:14px;line-height:1.45}
+  .legenda .disp{font-size:44px;line-height:.92;color:var(--branco)}
+  .rodape{display:flex;justify-content:space-between;align-items:center;padding:0 4px;font-size:13px;color:#5A5A5A}
+  .rodape strong{font-size:16px;font-weight:600;color:var(--preto)}
+  figure{max-width:1080px;margin:0 auto;padding:72px var(--gutter) 0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:24px}
+  blockquote{margin:0;font-size:clamp(36px,4.6vw,64px);line-height:1.08}
+  figcaption{font-size:15px;color:#4A4A4A}
+  .btn{margin-top:16px}
+</style>

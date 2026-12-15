@@ -1,0 +1,24 @@
+---
+const palavras = ['Treino', 'Nutrição', 'Ciência', 'Constância', 'Resultado'];
+---
+
+<div class="faixa">
+  <div class="fundo">
+    <div class="marq">
+      {
+        [0, 1, 2, 3].map((i) => (
+          <div class="disp grupo" aria-hidden={i > 0 ? 'true' : undefined}>
+            {palavras.map((p) => <><span>{p}</span><span aria-hidden="true">✱</span></>)}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</div>
+
+<style>
+  .faixa{padding:40px 0 72px}
+  .fundo{background-color:var(--azul);color:var(--branco);transform:rotate(-2deg);margin:0 -40px;padding:18px 0;overflow:hidden}
+  .marq{animation-duration:30s}
+  .grupo{display:flex;gap:40px;padding-right:40px;font-size:48px;white-space:nowrap;align-items:center}
+</style>
